@@ -1,0 +1,114 @@
+{
+ "lvs": {
+  "result": "MATCH",
+  "per_cell": [
+   [
+    "nand2_k3",
+    "Circuits match uniquely"
+   ],
+   [
+    "aoi21_k3",
+    "Circuits match uniquely"
+   ],
+   [
+    "nor2_k3",
+    "Circuits match uniquely"
+   ],
+   [
+    "dff",
+    "Circuits match uniquely"
+   ],
+   [
+    "oai21_k3",
+    "Circuits match uniquely"
+   ],
+   [
+    "top4",
+    "Circuits match uniquely"
+   ]
+  ]
+ },
+ "floorplan": [
+  "F:xrc,xa0,xb0,xa1,xb1",
+  "C",
+  "L2",
+  "C",
+  "F:xa2,xb2,xa3,xb3",
+  "C",
+  "L1",
+  "C",
+  "F:xt21n,xt21p,xt32n,xg21n,xg21p,xg32n",
+  "C",
+  "F:xqs0,xqs1,xqs2,xqs3,xqc4"
+ ],
+ "cells": {
+  "dff": {
+   "bbox": [
+    -16,
+    0,
+    306,
+    251
+   ],
+   "drc": 0
+  },
+  "nand2_k3": {
+   "bbox": [
+    -16,
+    0,
+    161,
+    233
+   ],
+   "drc": 0
+  },
+  "nor2_k3": {
+   "bbox": [
+    -16,
+    0,
+    161,
+    233
+   ],
+   "drc": 0
+  },
+  "aoi21_k3": {
+   "bbox": [
+    -16,
+    0,
+    161,
+    233
+   ],
+   "drc": 0
+  },
+  "oai21_k3": {
+   "bbox": [
+    -16,
+    0,
+    161,
+    233
+   ],
+   "drc": 0
+  }
+ },
+ "cell_instances": {
+  "dff": 14,
+  "aoi21_k3": 2,
+  "oai21_k3": 1,
+  "nand2_k3": 2,
+  "nor2_k3": 1
+ },
+ "logic_transistors": 180,
+ "tracks": {
+  "0": 5,
+  "1": 9,
+  "2": 8,
+  "3": 3,
+  "4": 0,
+  "5": 9,
+  "6": 8,
+  "7": 3
+ },
+ "trunks": 37,
+ "drc_errors": 0,
+ "width_um": 152.3,
+ "height_um": 196.5,
+ "drc_kinds": {}
+}

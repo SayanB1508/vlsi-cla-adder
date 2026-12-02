@@ -1,0 +1,100 @@
+
+Subcircuit summary:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+nfet (6)                                   |nfet (6)                                   
+pfet (5)                                   |pfet (5)                                   
+Number of devices: 11                      |Number of devices: 11                      
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+D                                          |D                                          
+Q                                          |Q                                          
+clk                                        |clk                                        
+QB                                         |QB                                         
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dff and dff are equivalent.
+
+Subcircuit summary:
+Circuit 1: cgate                           |Circuit 2: cgate                           
+-------------------------------------------|-------------------------------------------
+nfet (3)                                   |nfet (3)                                   
+pfet (3)                                   |pfet (3)                                   
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: cgate                           |Circuit 2: cgate                           
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+CIB                                        |CIB                                        
+gnd                                        |gnd                                        
+MB                                         |MB                                         
+C                                          |C                                          
+CI                                         |CI                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cgate and cgate are equivalent.
+
+Subcircuit summary:
+Circuit 1: simd8                           |Circuit 2: simd8                           
+-------------------------------------------|-------------------------------------------
+dff (28)                                   |dff (28)                                   
+cgate (1)                                  |cgate (1)                                  
+pfet (210)                                 |pfet (210)                                 
+nfet (210)                                 |nfet (210)                                 
+Number of devices: 449                     |Number of devices: 449                     
+Number of nets: 289                        |Number of nets: 289                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: simd8                           |Circuit 2: simd8                           
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+qc4                                        |qc4                                        
+qs3                                        |qs3                                        
+qs7                                        |qs7                                        
+qs2                                        |qs2                                        
+qs6                                        |qs6                                        
+qs5                                        |qs5                                        
+qs1                                        |qs1                                        
+qs0                                        |qs0                                        
+qs4                                        |qs4                                        
+qc8                                        |qc8                                        
+a7                                         |a7                                         
+a3                                         |a3                                         
+a6                                         |a6                                         
+a2                                         |a2                                         
+b7                                         |b7                                         
+b3                                         |b3                                         
+a5                                         |a5                                         
+a1                                         |a1                                         
+b6                                         |b6                                         
+b2                                         |b2                                         
+a0                                         |a0                                         
+a4                                         |a4                                         
+b0                                         |b0                                         
+b4                                         |b4                                         
+b5                                         |b5                                         
+b1                                         |b1                                         
+c0                                         |c0                                         
+mode                                       |mode                                       
+clk                                        |clk                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes simd8 and simd8 are equivalent.
+Circuits match uniquely.

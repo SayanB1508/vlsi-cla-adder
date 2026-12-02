@@ -1,0 +1,25 @@
+clock check: all 512 inputs (a, b, c0), one per clock, every output compared with a + b + c0
+5 input orders: all-transitions (every change of a 2-bit slice happens once), normal, 3 shuffles (seeds 1, 2, 3)
+(scripts/clock_check.py, run from the project folder; commands.txt section 6 lists the exact commands.
+ the testbenches and logs of these runs are in results/clock_runs/pre_* and results/clock_runs/post_*)
+
+before layout (spice/top4.sp, all 14 flip-flops = the one cell kf=1 ko=3)
+  clock    all-trans  normal  shuffle1  shuffle2  shuffle3
+  750 ps   ok         ok      ok        ok        ok          -> 1.33 GHz
+  740 ps   ok         ok      ok        1 wrong   ok
+  shuffle 2's wrong output: 15+15+1 -> 10+0+1 = 11 read as 15 (s2 not fallen yet)
+
+after layout (magic/full/top4_ext.sp, extracted from the hierarchical layout: 14 x dff + 6 gate cells)
+  clock    all-trans  normal  shuffle1  shuffle2  shuffle3
+  860 ps   ok         ok      ok        ok        ok          -> 1.16 GHz
+  (850 ps and below were not run with all 5 orders; the previous version without the gate-cell row needed 870 ps)
+
+the wrong outputs are always a sum bit (s2 / s3) that has to fall. critical path (after layout, from the clock edge):
+  input 10+11+1 -> 2+0+1: b0 flip-flop captures a 0: bb0 152 ps, b0 (q) 225 ps -> tb0 rises 324 -> c1 falls 454
+  -> cb2 rises 618 -> s2 falls 766 ps, + ~70 ps setup of the output flip-flop (capturing a 0) = ~840 ps
+
+average supply power over the 512 inputs, after layout, 860 ps: 8.6 mW (all-transitions order), 5.0 mW (normal order)
+before layout, 750 ps: 8.9 mW (all-transitions order), 5.9 mW (normal order)
+
+old M20 (two flip-flop sizes, flat layout), same script and same shuffles: 710 ps before, 820 ps after layout
+(python3 scripts/clock_check.py 820 --order random --seed 2 --post --spice ~/Desktop/m20/magic/full --tag oldm20)

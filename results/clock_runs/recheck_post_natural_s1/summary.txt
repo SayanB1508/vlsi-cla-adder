@@ -1,0 +1,2 @@
+T=860 ps  f=1.16 GHz  PASS  Pavg=4.99 mW
+T=850 ps  f=1.18 GHz  PASS  Pavg=4.96 mW

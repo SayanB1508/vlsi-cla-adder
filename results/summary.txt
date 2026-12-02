@@ -1,0 +1,31 @@
+M20 one-cell summary
+
+registered 4-bit carry look-ahead adder, tsmc 180 nm, 1.8 V, one clock.
+the same as M20 (gates, sizes, 4 levels, dual rail, tspc circuit), except: all 14 flip-flops are ONE cell
+(kf=1, ko=3). the layout is built from magic/cells: dff.mag placed 14 times, nand2_k3 / nor2_k3 / aoi21_k3 /
+oai21_k3 placed for the 6 level-2 group gates, the other gates drawn in gate rows.
+  level 1: g = a.b, t = a+b (both polarities)   level 2: c1, G21, T21, G32', T32', p
+  level 3: c2, c3, s0, s1                        level 4: c4, s2, s3
+
+                                   before layout      after layout
+clock (512 inputs x 5 orders)      750 ps (1.33 GHz)  860 ps (1.16 GHz)
+Q9 tpd,max (slowest output, both   317 ps (s3 rises)  380 ps (s2 rises)
+  directions of c0)
+Q9 c0 -> c4 (c0 0->1)              283 ps             348 ps
+clock -> c4 (Q9)                   387 ps             471 ps
+power, all-transitions order       8.9 mW (750 ps)    8.6 mW (860 ps)
+PDP = P x tpd,max (after layout)                      8.6 mW x 380 ps = 3.3 pJ
+formula fmax = 1/(tpd,max + tsetup + thold) = 1/(380 + 70 + 30 ps) = 2.1 GHz -- does NOT hold in simulation:
+  it leaves out the flip-flop's clock-to-q (up to ~230 ps) and Q9 is not the worst input change.
+
+flip-flop (the one cell): t_cq 57 / 149 ps, setup -25 / 70 ps, hold -40 / 30 ps (capturing 1 / 0)
+layout: 364 transistors (180 in the gate rows + 14 x 11 in dff + 30 in the 6 gate cells), 152 x 197 um, drc 0,
+        hierarchical lvs match (every cell, then top4: 180 transistors + 20 cell instances)
+cells: nand2, nor2, aoi21, oai21, aoi22 (k = 3), bit-3 block, d flip-flop: all drc 0, lvs match
+
+compared with M20 (flat layout, two flip-flop sizes): 710 / 820 ps, 390 ps tpd,max, 9.3 mW, 121 x 194 um
+
+Part II, SIMD 8-bit adder (post-layout, details in results/part2.txt)
+  Cin0 -> S7 (A = FF, B = 00, Cin0 0->1): SIMD 1106 ps, baseline 960 ps -> delay penalty +145 ps (+15.1 %)
+  t_pd: mode 0 1153 ps, mode 1 566 ps, baseline 1114 ps; max clock: mode 0 1450 ps, baseline 1400 ps, mode 1 850 ps
+  power, 10 cycles at 1450 ps: baseline 11.29, SIMD mode 0 11.61 (+2.9 %), mode 1 10.01 mW; EDP +36 %

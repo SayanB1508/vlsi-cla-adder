@@ -1,0 +1,76 @@
+{
+ "lvs": {
+  "result": "MATCH",
+  "per_cell": [
+   [
+    "dff",
+    "Circuits match uniquely"
+   ],
+   [
+    "cgate",
+    "Circuits match uniquely"
+   ],
+   [
+    "simd8",
+    "Circuits match uniquely"
+   ]
+  ]
+ },
+ "floorplan": [
+  "F:xrc,xa0,xb0,xa1,xb1,xa2,xb2",
+  "C",
+  "L2",
+  "C",
+  "F:xa3,xb3,xqs0,xqs1,xqs2,xqs3,xqc4",
+  "C",
+  "F:xcg",
+  "C",
+  "F:xrm,xa4,xb4,xa5,xb5,xa6,xb6",
+  "C",
+  "L2",
+  "C",
+  "F:xa7,xb7,xqs4,xqs5,xqs6,xqs7,xqc8"
+ ],
+ "cells": {
+  "dff": {
+   "bbox": [
+    -16,
+    0,
+    306,
+    251
+   ],
+   "drc": 0
+  },
+  "cgate": {
+   "bbox": [
+    -16,
+    0,
+    161,
+    179
+   ],
+   "drc": 0
+  }
+ },
+ "cell_instances": {
+  "dff": 28,
+  "cgate": 1
+ },
+ "logic_transistors": 420,
+ "tracks": {
+  "0": 4,
+  "1": 11,
+  "2": 10,
+  "3": 5,
+  "4": 4,
+  "5": 4,
+  "6": 0,
+  "7": 10,
+  "8": 10,
+  "9": 5
+ },
+ "trunks": 85,
+ "drc_errors": 0,
+ "width_um": 211.0,
+ "height_um": 251.9,
+ "drc_kinds": {}
+}

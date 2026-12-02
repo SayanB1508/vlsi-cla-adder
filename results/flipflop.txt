@@ -1,0 +1,17 @@
+D flip-flop (TSPC) - THE one cell, used for all 14 flip-flops (9 inputs, 5 outputs)
+size: kf = 1 (stages 1-2), ko = 3 (stage 3 + output inverter). load = 20/10 lambda inverter, before layout
+method: move the d edge towards the clock edge in 5 ps steps, setup = smallest gap where q is right
+and t_cq is not more than 10% slower than normal. hold the same way after the edge.
+(from the project folder: python3 scripts/dff_char.py spice results/ff_cell.json 1 3  -> results/ff_cell.json
+ has every simulated point; spice/tb_dff.sp for t_cq, spice/tb_setup.sp for setup)
+
+                   t_cq      setup     hold
+capturing a 1      57 ps    -25 ps    -40 ps
+capturing a 0     149 ps     70 ps     30 ps
+
+capturing a 0 is slower: stage 1 has to pull n1 up through 2 pmos in series, and stage 2 (kf = 1)
+has to discharge n2, which drives the x3 stage 3.
+hold 30 ps is safe: the shortest path into any flip-flop is t_cq (>= 57 ps) + at least one gate.
+
+for comparison, old M20 (two sizes): output ff kf=ko=1: 64/127 ps t_cq, 0/65 setup, -35/10 hold
+                                      input ff kf=2, ko=4 (different cell, not used any more)

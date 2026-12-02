@@ -1,0 +1,6 @@
+# ngspice model-check logs, simulator / magic scratch files
+b3v32check.log
+*.vvp
+*.vcd
+comp.out
+magic.log

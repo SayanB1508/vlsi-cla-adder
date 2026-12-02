@@ -1,0 +1,191 @@
+commands for M20 one-cell (layout built from the cells in magic/cells: dff x 14, nand2/nor2/aoi21/oai21 x 6)
+
+open a terminal: ctrl+alt+t, type each line, press enter. lines in brackets are notes, dont type them.
+useful:  ls (list files)   cd .. (go back)   tab (complete names)   up arrow (last command)   ctrl+c (stop)
+
+
+----------------------------------------------------------------
+1. ngspice
+----------------------------------------------------------------
+
+cd ~/Desktop/m20_onecell/spice
+
+in every plot the signals are shifted up (+2, +4, ...) so they dont overlap.
+after a run: close the plot, type  quit  and enter.
+
+ngspice tb_full_q9.sp
+  (full adder before layout, Q9: A=1111 B=0000, c0 0->1 before the 3 ns edge, 1->0 before the 5 ns edge.
+   top to bottom: clk | c0 | c4 | s3 | s0 | QC4 | QS3. prints every output both ways:
+   up_* = c0 rises (c4 ~283 ps), dn_* = c0 falls, worst dn_s3 ~317 ps = tpd,max before layout)
+
+ngspice tb_full_q9_post.sp
+  (same with the netlist extracted from the hierarchical magic layout (14 x dff cell).
+   up_c4 ~348 ps, worst dn_s2 ~380 ps = tpd,max after layout, clk_c4 ~471 ps)
+
+ngspice tb_inff.sp
+  (one bit of the input side: flip-flops for a and b, then the level-1 gates.
+   clk | a | b | a' | g | t | t'. prints clk -> g ~106 ps, clk -> t ~114 ps)
+
+ngspice tb_carry.sp
+  (carry + sum gates only, Q9 vector. c0 | c1 | c3 | c4 | s3. c2 and c3 equal = look ahead)
+
+ngspice tb_dff.sp
+  (the d flip-flop cell (kf=1, ko=3) with the 20/10 lambda load. clk | d | q. t_cq ~58 ps (1), ~149 ps (0))
+
+ngspice tb_setup.sp
+  (setup time sweep, no plot. capturing 1: ok down to -30 ps. capturing 0: ok at 70, too slow at 65 -> 70 ps)
+
+ngspice tb_dual_single.sp
+  (dual rail vs single rail on the bit-3 sum path. dual ~136 ps, single ~230 ps)
+
+ngspice tb_hold.sp
+  (hold time sweep, no plot. h = time from the clock 50 % point to the d 50 % point.
+   capturing 0: ok at 30 ps, wrong at 20 -> 30 ps. capturing 1: ok at -40, wrong at -50 -> -40 ps)
+
+ngspice tb_cells.sp
+  (Part I Q5: every cell schematic vs extracted from magic/cells (magic/cells/extracted/*_ext.sp), same input and
+   20/10 load. prints tpHL / tpLH of both; the layout versions are 0-6 ps slower)
+
+ngspice tb_func.sp
+ngspice tb_func_post.sp
+  (Part I Q6 / Q8: nine additions one per clock at 1 GHz, schematic and post-layout; prints expected vs got: all right)
+
+----- Part II (SIMD 8-bit adder): netlists cla4.sp (the 4-bit CLA logic as a block), cgate.sp (carry-gating cell
+      and the baseline's inverter), simd8.sp, base8.sp; layouts magic/simd8/simd8.mag, magic/base8/base8.mag
+
+ngspice tb_simd8_delay.sp
+ngspice tb_simd8_delay_post.sp
+  (A = FF, B = 00, Cin0 0->1 and 1->0; SIMD mode 0, SIMD mode 1 and the baseline in one run.
+   post-layout Cin0 -> S7: SIMD 1106 / 1153 ps, baseline 960 / 907 ps -> delay penalty 145 ps (15.1 %))
+
+ngspice tb_simd8_mode1_post.sp
+  (SIMD_MODE = 1, post-layout: lower half c0 -> s3, c4 and upper half b4 -> s7, c8 (its carry in is held at 0))
+
+ngspice tb_power_base8_post.sp
+ngspice tb_power_simd8_m0_post.sp
+ngspice tb_power_simd8_m1_post.sp
+  (10 clock cycles at 1450 ps, the same 10 input vectors into the baseline / SIMD mode 0 / SIMD mode 1, one adder
+   per run (the extracted netlists use a global vdd, so each adder needs its own simulation):
+   average power of each -> power penalty and EDP, see results/part2.txt)
+
+
+----------------------------------------------------------------
+2. results of the 512-input clock check
+----------------------------------------------------------------
+
+cd ~/Desktop/m20_onecell/results
+cat clock_check.txt
+  (before layout 750 ps = 1.33 GHz, after layout 860 ps = 1.16 GHz, all 512 inputs in 5 orders)
+cat summary.txt
+cat flipflop.txt
+cat sizing_tries.txt
+
+
+----------------------------------------------------------------
+3. magic
+----------------------------------------------------------------
+
+full adder (hierarchical: top4.mag uses the cells of magic/cells + the other gates drawn in gate rows):
+cd ~/Desktop/m20_onecell/magic/full
+magic -T ../../tech/scn6m_deep.tech top4.mag
+  (bottom to top: 5 x dff (c0 a0 b0 a1 b1) | 2 gate rows | 4 x dff (a2 b2 a3 b3) | 1 gate row |
+   6 gate cells (nand2_k3 x2, nor2_k3, aoi21_k3 x2, oai21_k3) | 5 x dff (s0 s1 s2 s3 c4). 152 x 197 um.
+   the cells may show as boxes with their names (xrc, xa0, ... xt21n, xg21n ...): type  expand  in the console
+   to see inside them, unexpand to hide again.
+   if the window does not show properly: magic -d XR -T ../../tech/scn6m_deep.tech top4.mag)
+  in the console:  select cell xt21n   then  what   (the instance and its cell, nand2_k3)
+  the cells are read from ../cells (see the "use ... ../cells" lines in top4.mag): edit magic/cells/dff.mag and
+  all 14 flip-flops change.
+
+cells:
+cd ~/Desktop/m20_onecell/magic/cells
+magic -T ../../tech/scn6m_deep.tech dff.mag
+  (the d flip-flop, 11 transistors, kf=1 ko=3: the file top4.mag uses. other cells: nand2_k3 nor2_k3 aoi21_k3 oai21_k3
+   (also used in top4.mag), aoi22_k3 and bit3_block (block layouts only). see cells/results.txt)
+
+in the layout window (click it once first):
+  v = fit whole cell   z / Z = zoom in / out   left / right click = corners of the white box
+
+in the console:
+  drc check
+  drc count total        (prints "Total DRC errors found: 0")
+  load bit3_block        (open another cell, name without .mag)
+  quit
+
+lvs of a cell (example dff), in the magic console with the cell loaded:
+  extract all
+  ext2spice lvs
+  ext2spice subcircuit top on
+  ext2spice
+then in the terminal (magic/cells folder):
+netgen-lvs -batch lvs "dff.spice dff" "lvs/dff_ref.sp dff"
+  (last lines: "Circuits match uniquely.")
+rm *.ext *.spice comp.out
+
+lvs of the full adder (hierarchical: netgen checks every cell first, then top4 with its 20 cell instances):
+cd ~/Desktop/m20_onecell/magic/full
+netgen-lvs -batch lvs "top4_lvs.spice top4" "schematic_hier.spice top4"
+  (one result per cell: nand2_k3, aoi21_k3, nor2_k3, dff, oai21_k3 "Circuits match uniquely.", then top4
+   "Circuits match uniquely." with 200 devices = 180 transistors + 14 dff + 6 gate-cell instances)
+rm comp.out
+
+re-make the whole layout from the netlist (about 1 minute; drc, extraction and lvs included):
+cd ~/Desktop/m20_onecell
+python3 scripts/layout_hier.py spice magic/full three3c 2
+  (writes the used cells into magic/cells and top4.mag into magic/full; prints lvs MATCH, drc_errors 0, the size. picture: python3 scripts/render_mag.py magic/full top4 magic/images/top4_hier.png)
+
+colours: green area = n-well (pmos on top), brown = p-diffusion, green small = n-diffusion (nmos at the bottom),
+red/pink = poly (gates), blue = metal1, purple = metal2, black squares = contacts
+
+
+----------------------------------------------------------------
+4. verilog
+----------------------------------------------------------------
+
+cd ~/Desktop/m20_onecell/verilog
+iverilog -o sim.vvp cla4_reg.v tb_cla4.v
+vvp sim.vvp
+  (prints: checked 1024 results ...: 0 sum errors, 0 dual-rail errors)
+gtkwave tb_cla4.vcd
+  (add signals: click tb_cla4, select clk a b c0 qs qc4 errs, click Append)
+
+cd ~/Desktop/m20_onecell/verilog/simd8
+iverilog -o sim.vvp cla4_eq.v simd8.v tb_simd8.v
+vvp sim.vvp
+
+fpga (vivado, part xc7s50csga324-1): verilog/fpga
+  part 1: part1_cla4.v + part1_cla4.xdc, top module part1_top
+  part 2: part2_simd8.v + part2_simd8.xdc, top module part2_top
+
+
+----------------------------------------------------------------
+5. plots
+----------------------------------------------------------------
+report/plots/ has the ngspice plot window of every testbench with a plot (title Sayan-2025102070-<question>),
+the Magic windows (dff, top4, simd8) and the Verilog waveforms; they are the figures in report/Sayan_Biswas_2025102070.pdf.
+to make one again: ngspice <testbench>.sp (section 1) and save the plot window.
+
+
+----------------------------------------------------------------
+6. how every number in results/ was produced (run from ~/Desktop/m20_onecell)
+----------------------------------------------------------------
+the clock check is scripts/clock_check.py. for one clock period it WRITES an ngspice testbench with PWL sources
+for a0-a3, b0-b3, c0 (all 512 inputs, one per clock, in the order you choose), runs ngspice, reads the output
+flip-flops after every capturing edge and compares each result with a + b + c0. the testbenches it ran are kept:
+results/clock_runs/<tag>_<order>_s<seed>/tb_<T>_c0.sp, tb_<T>_c1.sp (open them: the PWL lines are the inputs),
+log_<T>_c*.txt (ngspice output), summary.txt (one line per period) and fails_<T>.txt (every wrong result).
+the input orders are explained at the top of scripts/clock_check.py (all-transitions = "euler").
+
+results/clock_check.txt, after layout (each line takes ~5 min):
+  python3 scripts/clock_check.py 860 --order euler   --post --spice magic/full --tag post
+  python3 scripts/clock_check.py 860 --order natural --post --spice magic/full --tag post
+  python3 scripts/clock_check.py 860 --order random --seed 1 --post --spice magic/full --tag post
+  python3 scripts/clock_check.py 860 --order random --seed 2 --post --spice magic/full --tag post
+  python3 scripts/clock_check.py 860 --order random --seed 3 --post --spice magic/full --tag post
+  (several periods at once: ... 870 860 850 --jobs 3)
+results/clock_check.txt, before layout: the same without  --post --spice magic/full  (and --tag pre), at 750 / 740
+results/flipflop.txt:      python3 scripts/dff_char.py spice ff.json 1 3      (t_cq, setup, hold of the dff cell)
+results/sizing_tries.txt:  bash scripts/size_sweep.sh                         (the flip-flop size sweep)
+                           python3 scripts/layout_hier.py spice <out> <plan> <seed>   (the floorplans)
+results/summary.txt:       the lines above + spice/tb_full_q9.sp and tb_full_q9_post.sp (Q9) + magic/full/lvs_report.txt
+

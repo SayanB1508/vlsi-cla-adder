@@ -1,0 +1,97 @@
+
+Subcircuit summary:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+nfet (6)                                   |nfet (6)                                   
+pfet (5)                                   |pfet (5)                                   
+Number of devices: 11                      |Number of devices: 11                      
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+D                                          |D                                          
+Q                                          |Q                                          
+clk                                        |clk                                        
+QB                                         |QB                                         
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dff and dff are equivalent.
+
+Subcircuit summary:
+Circuit 1: cbase                           |Circuit 2: cbase                           
+-------------------------------------------|-------------------------------------------
+pfet (1)                                   |pfet (1)                                   
+nfet (1)                                   |nfet (1)                                   
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: cbase                           |Circuit 2: cbase                           
+-------------------------------------------|-------------------------------------------
+CIB                                        |CIB                                        
+C                                          |C                                          
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cbase and cbase are equivalent.
+
+Subcircuit summary:
+Circuit 1: base8                           |Circuit 2: base8                           
+-------------------------------------------|-------------------------------------------
+dff (27)                                   |dff (27)                                   
+cbase (1)                                  |cbase (1)                                  
+pfet (210)                                 |pfet (210)                                 
+nfet (210)                                 |nfet (210)                                 
+Number of devices: 448                     |Number of devices: 448                     
+Number of nets: 285                        |Number of nets: 285                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: base8                           |Circuit 2: base8                           
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+qc4                                        |qc4                                        
+qs4                                        |qs4                                        
+qs7                                        |qs7                                        
+qs3                                        |qs3                                        
+qs2                                        |qs2                                        
+qs6                                        |qs6                                        
+qs1                                        |qs1                                        
+qs5                                        |qs5                                        
+qs0                                        |qs0                                        
+qc8                                        |qc8                                        
+a7                                         |a7                                         
+a3                                         |a3                                         
+a6                                         |a6                                         
+a2                                         |a2                                         
+b7                                         |b7                                         
+b3                                         |b3                                         
+a5                                         |a5                                         
+a1                                         |a1                                         
+b6                                         |b6                                         
+b2                                         |b2                                         
+a4                                         |a4                                         
+a0                                         |a0                                         
+b4                                         |b4                                         
+b0                                         |b0                                         
+b5                                         |b5                                         
+b1                                         |b1                                         
+c0                                         |c0                                         
+clk                                        |clk                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes base8 and base8 are equivalent.
+Circuits match uniquely.

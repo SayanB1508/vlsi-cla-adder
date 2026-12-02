@@ -1,0 +1,48 @@
+Part II: SIMD-reconfigurable 8-bit adder, results (post-layout unless marked)
+
+circuits
+  simd8  : two cla4 blocks (spice/cla4.sp = the 41 gates + load inverters of top4.sp) + carry-gating cell
+           cgate (spice/cgate.sp): cib = nand2(c4, mode'), ci = inv(cib)  -> CLA1 carry in = c4 . SIMD_MODE'
+           28 dff (a, b, cin, mode = 18 inputs, s0-s7, c4, c8 = 10 outputs), 420 + 308 + 6 = 734 transistors
+           layout magic/simd8/simd8.mag 211.0 x 251.9 um, drc 0, lvs match (magic/simd8/lvs_report.txt)
+  base8  : the same without gating: CLA1 carry in = c4, its complement from one inverter (cbase)
+           27 dff, 719 transistors, magic/base8/base8.mag 211.0 x 249.5 um, drc 0, lvs match
+
+Q3 worst-case delay (from the flip-flop output of the switching input, 50 % to 50 %, outputs loaded by 20/10 lambda)
+  spice/tb_simd8_delay_post.sp   A = FF, B = 00, Cin0 0->1 (S7 falls, C8 rises) and 1->0
+                       Cin0->S7 fall  rise   Cin0->C8 rise  fall
+    SIMD mode 0          1106   1153           1080   1059      t_pd (mode 0) = 1153 ps
+    baseline              960    907           1114   1010      t_pd (baseline) = 1114 ps
+    SIMD mode 1: Cin0 toggling does not reach CLA1, S7 stays >= 1.77 V
+  spice/tb_simd8_mode1_post.sp   SIMD_MODE = 1
+    lower half Cin0->S3 383 / 432, Cin0->C4 425 / 372
+    upper half (carry in held at 0, worst path from b4; A[7:4] = F, B[7:4] 0 <-> 1):
+               b4->S7 479 / 480, b4->C8 566 / 536                  t_pd (mode 1) = 566 ps
+  schematic (spice/tb_simd8_delay.sp): Cin0->S7 SIMD 803 / 847, baseline 671 / 657 ps
+
+Q4a delay penalty, Cin0 -> S7, A = FF, B = 00, Cin0 0 -> 1:  (1106 - 960) / 960 = +145 ps = +15.1 %
+    (Cin0 1 -> 0: 1153 vs 907 ps, +246 ps, +27.0 %)
+    the gating cell adds a nand2 + inverter between C4 and CLA1. C8 is not slower in the SIMD adder (1080 vs 1114 ps):
+    in the baseline C4 drives all of CLA1's carry-in gates itself, the gating cell buffers it.
+
+maximum clock (8-bit, one vector per clock, every output checked two edges later). vectors: worst carry chains
+  FF+00 with Cin 0/1/0, 00+FF+1/0, EF+10, FF+00+1, FF+FF+1, 00+00, FF+01, 7F+80+1, F0+0F+1, F0+1F, then 16 random
+  (2^17 inputs cannot all be simulated at transistor level)
+    T (ps)        800  850  900  1000 1100 1200 1300 1350 1400 1450 1500 1600
+    baseline       -    -    -   fail fail fail fail fail pass  -   pass pass   -> 1400 ps (0.71 GHz)
+    SIMD mode 0    -    -    -    -   fail fail fail  -   fail pass pass pass   -> 1450 ps (0.69 GHz)
+    SIMD mode 1   fail pass pass pass pass  -    -    -    -    -    -    -     ->  850 ps (1.18 GHz)
+  the failures are always a high bit (S6/S7 or C8) when the carry runs through all 8 bits from an operand bit
+  (e.g. 00+00 -> FF+01). mode 1 is two 4-bit adders again: 850 ps, the same as Part I (860 ps).
+
+Q4b power, 10 clock cycles at T = 1450 ps (fmax of the slower SIMD mode 0), the same 10 vectors for all three:
+  FF+00+1, 00+FF+0, FF+00+0, 0F+F1+1, A5+5A+1, 3C+C3+0, FF+FF+1, 00+00+0, 81+7F+1, 5A+A5+0
+  spice/tb_power_base8_post.sp, tb_power_simd8_m0_post.sp, tb_power_simd8_m1_post.sp (one adder per run: the
+  extracted netlists use a global vdd)
+    P_baseline       11.29 mW
+    P_SIMD mode 0    11.61 mW      power penalty (11.61 - 11.29) / 11.29 = +2.9 %
+    P_SIMD mode 1    10.01 mW      (no carry crosses into the upper adder, fewer nodes switch)
+
+Q4c EDP = P_avg x t_pd^2 (t_pd = Cin0 -> S7, Cin0 0 -> 1)
+    baseline     11.29 mW x (960 ps)^2  = 10.41e-21 J s
+    SIMD mode 0  11.61 mW x (1106 ps)^2 = 14.19e-21 J s   (+36 %)

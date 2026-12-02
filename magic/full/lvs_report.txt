@@ -1,0 +1,159 @@
+
+Subcircuit summary:
+Circuit 1: nand2_k3                        |Circuit 2: nand2_k3                        
+-------------------------------------------|-------------------------------------------
+pfet (2)                                   |pfet (2)                                   
+nfet (2)                                   |nfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nand2_k3                        |Circuit 2: nand2_k3                        
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+B                                          |B                                          
+A                                          |A                                          
+Y                                          |Y                                          
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nand2_k3 and nand2_k3 are equivalent.
+
+Subcircuit summary:
+Circuit 1: aoi21_k3                        |Circuit 2: aoi21_k3                        
+-------------------------------------------|-------------------------------------------
+nfet (3)                                   |nfet (3)                                   
+pfet (3)                                   |pfet (3)                                   
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: aoi21_k3                        |Circuit 2: aoi21_k3                        
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+Y                                          |Y                                          
+A                                          |A                                          
+B                                          |B                                          
+C                                          |C                                          
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes aoi21_k3 and aoi21_k3 are equivalent.
+
+Subcircuit summary:
+Circuit 1: nor2_k3                         |Circuit 2: nor2_k3                         
+-------------------------------------------|-------------------------------------------
+pfet (2)                                   |pfet (2)                                   
+nfet (2)                                   |nfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nor2_k3                         |Circuit 2: nor2_k3                         
+-------------------------------------------|-------------------------------------------
+gnd                                        |gnd                                        
+vdd                                        |vdd                                        
+Y                                          |Y                                          
+A                                          |A                                          
+B                                          |B                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nor2_k3 and nor2_k3 are equivalent.
+
+Subcircuit summary:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+nfet (6)                                   |nfet (6)                                   
+pfet (5)                                   |pfet (5)                                   
+Number of devices: 11                      |Number of devices: 11                      
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+D                                          |D                                          
+Q                                          |Q                                          
+clk                                        |clk                                        
+QB                                         |QB                                         
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dff and dff are equivalent.
+
+Subcircuit summary:
+Circuit 1: oai21_k3                        |Circuit 2: oai21_k3                        
+-------------------------------------------|-------------------------------------------
+nfet (3)                                   |nfet (3)                                   
+pfet (3)                                   |pfet (3)                                   
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: oai21_k3                        |Circuit 2: oai21_k3                        
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+Y                                          |Y                                          
+gnd                                        |gnd                                        
+A                                          |A                                          
+C                                          |C                                          
+B                                          |B                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes oai21_k3 and oai21_k3 are equivalent.
+
+Subcircuit summary:
+Circuit 1: top4                            |Circuit 2: top4                            
+-------------------------------------------|-------------------------------------------
+nand2_k3 (2)                               |nand2_k3 (2)                               
+aoi21_k3 (2)                               |aoi21_k3 (2)                               
+nor2_k3 (1)                                |nor2_k3 (1)                                
+dff (14)                                   |dff (14)                                   
+oai21_k3 (1)                               |oai21_k3 (1)                               
+pfet (90)                                  |pfet (90)                                  
+nfet (90)                                  |nfet (90)                                  
+Number of devices: 200                     |Number of devices: 200                     
+Number of nets: 136                        |Number of nets: 136                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: top4                            |Circuit 2: top4                            
+-------------------------------------------|-------------------------------------------
+clk                                        |clk                                        
+qc4                                        |qc4                                        
+qs3                                        |qs3                                        
+qs2                                        |qs2                                        
+qs1                                        |qs1                                        
+qs0                                        |qs0                                        
+a3                                         |a3                                         
+a2                                         |a2                                         
+b3                                         |b3                                         
+a1                                         |a1                                         
+b2                                         |b2                                         
+a0                                         |a0                                         
+b0                                         |b0                                         
+b1                                         |b1                                         
+c0                                         |c0                                         
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes top4 and top4 are equivalent.
+Circuits match uniquely.

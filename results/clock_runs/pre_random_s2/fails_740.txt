@@ -1,0 +1,2 @@
+vector (a+b+cin)   expected  got   wrong bits (s0 s1 s2 s3 c4)   previous vector
+10+ 0+1        01011    01111   s2                        15+15+1

@@ -1,0 +1,908 @@
+* NGSPICE file created from base8.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt dff D clk Q QB gnd vdd
+M1000 gnd clk a_39_54# Gnd nfet w=3.24u l=0.18u
++  ad=6.561p pd=32.76u as=2.0412p ps=7.74u
+M1001 Q QB vdd vdd pfet w=6.48u l=0.18u
++  ad=2.916p pd=13.86u as=8.748p ps=42.48u
+M1002 a_12_151# D vdd vdd pfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=0p ps=0u
+M1003 gnd n_n2 a_75_18# Gnd nfet w=6.48u l=0.18u
++  ad=0p pd=0u as=4.0824p ps=14.22u
+M1004 Q QB gnd Gnd nfet w=3.24u l=0.18u
++  ad=1.458p pd=7.38u as=0p ps=0u
+M1005 a_39_54# n_n1 n_n2 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=1.458p ps=7.38u
+M1006 QB n_n2 vdd vdd pfet w=6.48u l=0.18u
++  ad=2.916p pd=13.86u as=0p ps=0u
+M1007 n_n1 D gnd Gnd nfet w=1.62u l=0.18u
++  ad=0.729p pd=4.14u as=0p ps=0u
+M1008 a_75_18# clk QB Gnd nfet w=6.48u l=0.18u
++  ad=0p pd=0u as=2.916p ps=13.86u
+M1009 n_n2 clk vdd vdd pfet w=2.16u l=0.18u
++  ad=0.972p pd=5.22u as=0p ps=0u
+M1010 n_n1 clk a_12_151# vdd pfet w=4.32u l=0.18u
++  ad=1.944p pd=9.54u as=0p ps=0u
+.ends
+
+.subckt cbase C CIB gnd vdd
+M1000 CIB C vdd vdd pfet w=3.24u l=0.18u
++  ad=1.458p pd=7.38u as=1.458p ps=7.38u
+M1001 CIB C gnd Gnd nfet w=1.62u l=0.18u
++  ad=0.729p pd=4.14u as=0.729p ps=4.14u
+.ends
+
+.subckt base8 clk c0 a0 b0 a1 b1 a2 b2 a3 b3 qs0 qs1 qs2 qs3 qc4 a4 b4 a5 b5 a6 b6
++ a7 b7 qs4 qs5 qs6 qs7 qc8 gnd vdd
+Xxqc8 c8 clk qc8 xqc8/QB gnd vdd dff
+Xxrc c0 clk c_0 cb0 gnd vdd dff
+Xxb1 b1 clk b_1 bb1 gnd vdd dff
+Xxb0 b0 clk b_0 bb0 gnd vdd dff
+Xxa0 a0 clk a_0 ab0 gnd vdd dff
+Xxb2 b2 clk b_2 bb2 gnd vdd dff
+Xxa1 a1 clk a_1 ab1 gnd vdd dff
+Xxqs0 s0 clk qs0 xqs0/QB gnd vdd dff
+Xxb3 b3 clk b_3 bb3 gnd vdd dff
+Xxa2 a2 clk a_2 ab2 gnd vdd dff
+Xxqs1 s1 clk qs1 xqs1/QB gnd vdd dff
+Xxb4 b4 clk b_4 bb4 gnd vdd dff
+Xxa3 a3 clk a_3 ab3 gnd vdd dff
+Xxb5 b5 clk b_5 bb5 gnd vdd dff
+Xxqs2 s2 clk qs2 xqs2/QB gnd vdd dff
+Xxa4 a4 clk a_4 ab4 gnd vdd dff
+Xxb6 b6 clk b_6 bb6 gnd vdd dff
+Xxqs3 s3 clk qs3 xqs3/QB gnd vdd dff
+Xxa5 a5 clk a_5 ab5 gnd vdd dff
+Xxb7 b7 clk b_7 bb7 gnd vdd dff
+Xxqs4 s4 clk qs4 xqs4/QB gnd vdd dff
+Xxa6 a6 clk a_6 ab6 gnd vdd dff
+Xxqs5 s5 clk qs5 xqs5/QB gnd vdd dff
+Xxa7 a7 clk a_7 ab7 gnd vdd dff
+Xxqs6 s6 clk qs6 xqs6/QB gnd vdd dff
+Xxqs7 s7 clk qs7 xqs7/QB gnd vdd dff
+Xxcb c4 cib4 gnd vdd cbase
+Xxqc4 c4 clk qc4 xqc4/QB gnd vdd dff
+M1000 xcla0_g3 ab3 a_228_833# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=5.4432p ps=18.54u
+M1001 gnd xcla1_t21 a_1074_2153# Gnd nfet w=3.24u l=0.18u
++  ad=150.336p pd=790.56u as=2.0412p ps=7.74u
+M1002 a_1227_655# xcla0_c1 s1 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=2.916p ps=14.76u
+M1003 xcla0_l0 s0 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=300.672p ps=1460.52u
+M1004 a_174_1987# xcla1_tb0 vdd vdd pfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=0p ps=0u
+M1005 gnd xcla0_pb1 a_1317_655# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1006 xcla0_l2 s2 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0p ps=0u
+M1007 gnd xcla1_pb3 a_1209_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1008 xcla0_gb3 a_3 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1009 xcla0_l1 s1 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1010 xcla1_pb0 xcla1_t0 vdd vdd pfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1011 s3 xcla0_p3 xcla0_xs3_p1 vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=11.664p ps=55.44u
+M1012 gnd xcla1_t0 a_624_1818# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1013 xcla1_l1 s5 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0p ps=0u
+M1014 a_228_833# bb3 vdd vdd pfet w=8.64u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1015 xcla1_p2 xcla1_g2 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0.972p pd=6.12u as=0p ps=0u
+M1016 c8 xcla1_tb32 xcla1_xc4_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=4.374p ps=22.14u
+M1017 xcla1_tb3 a_7 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1018 xcla1_tb1 b_5 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1019 xcla0_p1 xcla0_tb1 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0.972p pd=6.12u as=0p ps=0u
+M1020 a_1794_489# b_2 vdd vdd pfet w=8.64u l=0.18u
++  ad=5.4432p pd=18.54u as=0p ps=0u
+M1021 xcla1_pb1 xcla1_gb1 vdd vdd pfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1022 a_1317_655# xcla0_cb1 s1 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1023 xcla0_tb1 a_1 a_1479_489# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=5.4432p ps=18.54u
+M1024 xcla1_pb3 xcla1_t3 vdd vdd pfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1025 c8 xcla1_cb2 xcla1_xc4_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1026 gnd b_0 a_597_317# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=2.7216p ps=9.9u
+M1027 xcla1_p0 xcla1_g0 a_174_1987# vdd pfet w=4.32u l=0.18u
++  ad=1.944p pd=9.54u as=0p ps=0u
+M1028 xcla1_xs3_p1 xcla1_pb3 vdd vdd pfet w=6.48u l=0.18u
++  ad=11.664p pd=55.44u as=0p ps=0u
+M1029 xcla1_g21 xcla1_tb2 xcla1_xg21p_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=4.374p ps=22.14u
+M1030 a_309_1830# xcla1_t0 xcla1_pb0 Gnd nfet w=2.16u l=0.18u
++  ad=1.3608p pd=5.58u as=0.972p ps=5.22u
+M1031 xcla1_c3 xcla1_cb1 xcla1_xc3p_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=4.374p ps=22.14u
+M1032 a_822_329# xcla0_t2 xcla0_tb21 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=1.458p ps=7.38u
+M1033 xcla0_g2 ab2 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1034 xcla0_xs3_p1 xcla0_pb3 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1035 gnd xcla0_p0 a_201_329# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1036 xcla0_c2 xcla0_tb1 xcla0_xc2p_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=4.374p ps=22.14u
+M1037 a_1101_317# ab1 xcla0_t1 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1038 xcla0_tb2 a_2 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1039 a_1479_489# b_1 vdd vdd pfet w=8.64u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1040 xcla1_xg32n_x xcla1_g3 vdd vdd pfet w=6.48u l=0.18u
++  ad=8.748p pd=41.58u as=0p ps=0u
+M1041 a_12_643# a_3 xcla0_gb3 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1042 xcla1_xg21n_x xcla1_g2 vdd vdd pfet w=6.48u l=0.18u
++  ad=8.748p pd=41.58u as=0p ps=0u
+M1043 a_66_1987# b_4 vdd vdd pfet w=8.64u l=0.18u
++  ad=5.4432p pd=18.54u as=0p ps=0u
+M1044 s5 xcla1_p1 xcla1_xs1_p1 vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=11.664p ps=55.44u
+M1045 xcla0_tb3 a_3 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1046 xcla1_g1 bb5 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1047 s5 xcla1_c1 xcla1_xs1_p1 vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1048 xcla0_t2 ab2 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1049 xcla1_p0 xcla1_g0 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0.972p pd=6.12u as=0p ps=0u
+M1050 gnd xcla1_gb0 a_309_1830# Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1051 xcla1_c2 xcla1_gb1 vdd vdd pfet w=3.24u l=0.18u
++  ad=4.374p pd=21.24u as=0p ps=0u
+M1052 xcla1_l2 s6 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1053 xcla1_xs2_p1 xcla1_pb2 vdd vdd pfet w=6.48u l=0.18u
++  ad=11.664p pd=55.44u as=0p ps=0u
+M1054 xcla1_gb3 a_7 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1055 a_1173_2153# xcla1_c3 s7 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=2.916p ps=14.76u
+M1056 xcla0_tb1 a_1 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1057 xcla1_tb0 a_4 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1058 gnd xcla0_pb2 a_1794_655# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1059 s3 xcla0_c3 xcla0_xs3_p1 vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1060 xcla1_tb0 a_4 a_66_1987# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=0p ps=0u
+M1061 xcla0_gb1 b_1 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1062 s0 c_0 xcla0_xs0_p1 vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=11.664p ps=55.44u
+M1063 xcla0_cb3 xcla0_g21 gnd Gnd nfet w=1.62u l=0.18u
++  ad=2.187p pd=11.52u as=0p ps=0u
+M1064 xcla0_g2 ab2 a_1758_489# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=5.4432p ps=18.54u
+M1065 xcla1_cb1 xcla1_t0 xcla1_xc1n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=8.748p ps=41.58u
+M1066 xcla1_cb3 xcla1_t21 xcla1_xc3n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=8.748p ps=41.58u
+M1067 xcla1_pb0 xcla1_gb0 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1068 a_822_2165# xcla1_t1 xcla1_pb1 Gnd nfet w=2.16u l=0.18u
++  ad=1.3608p pd=5.58u as=0.972p ps=5.22u
+M1069 a_201_2340# xcla1_tb0 vdd vdd pfet w=6.48u l=0.18u
++  ad=4.0824p pd=14.22u as=0p ps=0u
+M1070 xcla0_gb21 xcla0_g1 xcla0_xg21n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=8.748p ps=41.58u
+M1071 gnd xcla1_p3 a_1173_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1072 c4 xcla0_gb32 vdd vdd pfet w=3.24u l=0.18u
++  ad=4.374p pd=21.24u as=0p ps=0u
+M1073 xcla0_xg32n_x xcla0_g3 vdd vdd pfet w=6.48u l=0.18u
++  ad=8.748p pd=41.58u as=0p ps=0u
+M1074 xcla1_xc4_x xcla1_gb32 gnd Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1075 xcla1_tb3 b_7 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1076 gnd bb2 a_1371_317# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=2.7216p ps=9.9u
+M1077 a_507_2340# bb7 vdd vdd pfet w=8.64u l=0.18u
++  ad=5.4432p pd=18.54u as=0p ps=0u
+M1078 a_1758_489# bb2 vdd vdd pfet w=8.64u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1079 a_363_2141# a_7 xcla1_gb3 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1080 xcla0_gb0 a_0 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1081 xcla1_pb3 xcla1_gb3 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1082 gnd xcla1_pb2 a_1452_1818# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1083 xcla0_pb0 xcla0_gb0 vdd vdd pfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1084 xcla1_xg21p_x xcla1_gb2 gnd Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1085 xcla0_p3 xcla0_g3 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0.972p pd=6.12u as=0p ps=0u
+M1086 xcla1_gb32 xcla1_t3 xcla1_xg32n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=0p ps=0u
+M1087 xcla1_xc1n_x xcla1_g0 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1088 a_1371_317# ab2 xcla0_t2 Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=1.944p ps=9.54u
+M1089 xcla0_xc1n_x xcla0_g0 vdd vdd pfet w=6.48u l=0.18u
++  ad=8.748p pd=41.58u as=0p ps=0u
+M1090 xcla1_gb32 xcla1_g3 gnd Gnd nfet w=1.62u l=0.18u
++  ad=2.187p pd=11.52u as=0p ps=0u
+M1091 xcla1_gb21 xcla1_g2 gnd Gnd nfet w=1.62u l=0.18u
++  ad=2.187p pd=11.52u as=0p ps=0u
+M1092 xcla0_g2 bb2 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1093 xcla1_gb21 xcla1_g1 xcla1_xg21n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=0p ps=0u
+M1094 xcla1_g3 ab7 a_507_2340# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=0p ps=0u
+M1095 xcla0_g3 ab3 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1096 a_741_2153# xcla1_c1 s5 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=2.916p ps=14.76u
+M1097 xcla1_gb1 b_5 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1098 xcla1_p3 xcla1_tb3 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0.972p pd=6.12u as=0p ps=0u
+M1099 gnd xcla0_p3 a_507_655# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1100 xcla1_xs1_p1 xcla1_cb1 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1101 gnd b_7 a_363_2141# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1102 a_1317_1987# xcla1_tb1 vdd vdd pfet w=6.48u l=0.18u
++  ad=4.0824p pd=14.22u as=0p ps=0u
+M1103 s4 c4 xcla1_xs0_p1 vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=11.664p ps=55.44u
+M1104 xcla1_t3 ab7 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1105 xcla0_gb1 a_1 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1106 xcla0_t0 bb0 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1107 a_1317_2165# xcla1_t3 xcla1_pb3 Gnd nfet w=2.16u l=0.18u
++  ad=1.3608p pd=5.58u as=0.972p ps=5.22u
+M1108 gnd xcla0_t2 a_804_655# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1109 xcla0_cb2 xcla0_t1 xcla0_xc2n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=8.748p ps=41.58u
+M1110 a_507_655# xcla0_c3 s3 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.916p ps=14.76u
+M1111 xcla1_gb2 a_6 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1112 xcla0_p1 xcla0_g1 a_1371_833# vdd pfet w=4.32u l=0.18u
++  ad=1.944p pd=9.54u as=2.7216p ps=9.9u
+M1113 gnd xcla1_p1 a_741_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1114 gnd xcla0_pb3 a_597_655# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1115 s2 xcla0_p2 xcla0_xs2_p1 vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=11.664p ps=55.44u
+M1116 xcla0_g21 xcla0_gb1 a_1929_489# vdd pfet w=6.48u l=0.18u
++  ad=4.374p pd=21.24u as=4.0824p ps=14.22u
+M1117 xcla1_t1 bb5 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1118 xcla0_c1 cb0 a_768_489# vdd pfet w=6.48u l=0.18u
++  ad=4.374p pd=21.24u as=4.0824p ps=14.22u
+M1119 xcla0_l4 c4 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0p ps=0u
+M1120 xcla1_c2 xcla1_cb1 a_1317_1987# vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1121 xcla1_c2 xcla1_cb1 xcla1_xc2p_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=4.374p ps=22.14u
+M1122 xcla1_t1 ab5 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1123 a_597_317# a_0 xcla0_gb0 Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=1.944p ps=9.54u
+M1124 gnd xcla1_gb3 a_1317_2165# Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1125 a_804_655# xcla0_g1 xcla0_gb21 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.187p ps=11.52u
+M1126 xcla0_t1 bb1 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1127 c4 xcla0_cb2 xcla0_xc4_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=4.374p ps=22.14u
+M1128 xcla1_c1 xcla1_tb0 xcla1_xc1p_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=4.374p ps=22.14u
+M1129 xcla1_t0 ab4 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1130 xcla0_p2 xcla0_g2 a_1668_833# vdd pfet w=4.32u l=0.18u
++  ad=1.944p pd=9.54u as=2.7216p ps=9.9u
+M1131 xcla0_tb0 b_0 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1132 xcla0_gb32 xcla0_g3 gnd Gnd nfet w=1.62u l=0.18u
++  ad=2.187p pd=11.52u as=0p ps=0u
+M1133 a_1371_833# xcla0_tb1 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1134 xcla0_g3 bb3 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1135 xcla0_xc4_x xcla0_gb32 gnd Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1136 a_453_2141# ab7 xcla1_t3 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1137 a_1929_489# xcla0_tb2 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1138 a_768_489# xcla0_tb0 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1139 a_201_329# c_0 s0 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.916p ps=14.76u
+M1140 gnd b_1 a_1641_317# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=2.7216p ps=9.9u
+M1141 xcla1_l3 s7 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1142 xcla0_g1 bb1 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1143 s7 xcla1_p3 xcla1_xs3_p1 vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=0p ps=0u
+M1144 a_1668_833# xcla0_tb2 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1145 xcla1_t21 xcla1_tb1 gnd Gnd nfet w=1.62u l=0.18u
++  ad=1.458p pd=8.28u as=0p ps=0u
+M1146 xcla0_tb0 a_0 a_651_489# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=5.4432p ps=18.54u
+M1147 xcla0_t3 bb3 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1148 a_1902_2153# xcla1_g2 xcla1_gb32 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=0p ps=0u
+M1149 a_1101_1987# xcla1_tb1 vdd vdd pfet w=6.48u l=0.18u
++  ad=4.0824p pd=14.22u as=0p ps=0u
+M1150 a_1506_2340# xcla1_tb21 vdd vdd pfet w=6.48u l=0.18u
++  ad=4.0824p pd=14.22u as=0p ps=0u
+M1151 xcla0_l3 s3 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1152 xcla1_tb32 xcla1_t3 vdd vdd pfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=0p ps=0u
+M1153 a_1641_317# a_1 xcla0_gb1 Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=1.944p ps=9.54u
+M1154 xcla1_l4 c8 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1155 gnd bb7 a_453_2141# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1156 a_1668_2153# xcla1_g1 xcla1_gb21 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=0p ps=0u
+M1157 xcla0_g1 ab1 a_1047_489# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=5.4432p ps=18.54u
+M1158 xcla1_gb21 xcla1_t2 xcla1_xg21n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1159 xcla1_l0 s4 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1160 a_507_1987# xcla1_tb1 vdd vdd pfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=0p ps=0u
+M1161 xcla1_xs1_p1 xcla1_pb1 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1162 xcla0_cb2 xcla0_c1 xcla0_xc2n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1163 a_1794_655# xcla0_cb2 s2 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.916p ps=14.76u
+M1164 xcla1_p2 xcla1_tb2 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1165 a_651_489# b_0 vdd vdd pfet w=8.64u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1166 xcla0_tb2 b_2 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1167 a_12_2153# c4 s4 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=2.916p ps=14.76u
+M1168 xcla0_xg21p_x xcla0_gb2 gnd Gnd nfet w=3.24u l=0.18u
++  ad=4.374p pd=22.14u as=0p ps=0u
+M1169 a_1812_1806# a_6 xcla1_gb2 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1170 xcla0_xc1p_x xcla0_gb0 gnd Gnd nfet w=3.24u l=0.18u
++  ad=4.374p pd=22.14u as=0p ps=0u
+M1171 xcla1_g3 ab7 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1172 xcla0_cb3 xcla0_t21 xcla0_xc3n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=8.748p ps=41.58u
+M1173 xcla0_cb1 xcla0_g0 gnd Gnd nfet w=1.62u l=0.18u
++  ad=2.187p pd=11.52u as=0p ps=0u
+M1174 xcla1_cb1 xcla1_g0 gnd Gnd nfet w=1.62u l=0.18u
++  ad=2.187p pd=11.52u as=0p ps=0u
+M1175 s2 xcla0_c2 xcla0_xs2_p1 vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1176 xcla0_l0 s0 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1177 xcla0_xs3_p1 xcla0_cb3 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1178 a_741_1806# ab5 xcla1_t1 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1179 xcla1_xc2n_x xcla1_g1 vdd vdd pfet w=6.48u l=0.18u
++  ad=8.748p pd=41.58u as=0p ps=0u
+M1180 xcla0_l2 s2 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1181 xcla0_p0 xcla0_g0 a_12_489# vdd pfet w=4.32u l=0.18u
++  ad=1.944p pd=9.54u as=2.7216p ps=9.9u
+M1182 xcla1_c3 xcla1_cb1 a_1506_2340# vdd pfet w=6.48u l=0.18u
++  ad=4.374p pd=21.24u as=0p ps=0u
+M1183 a_1902_1987# b_6 vdd vdd pfet w=8.64u l=0.18u
++  ad=5.4432p pd=18.54u as=0p ps=0u
+M1184 a_1047_489# bb1 vdd vdd pfet w=8.64u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1185 xcla0_t2 bb2 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1186 xcla1_gb1 a_5 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1187 xcla0_pb2 xcla0_gb2 vdd vdd pfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1188 gnd xcla1_t2 a_1668_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1189 xcla1_tb21 xcla1_t1 vdd vdd pfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=0p ps=0u
+M1190 xcla1_xc2p_x xcla1_gb1 gnd Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1191 a_363_1806# ab4 xcla1_t0 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1192 xcla1_t2 ab6 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1193 xcla0_pb3 xcla0_t3 vdd vdd pfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1194 a_777_2153# xcla1_cb1 s5 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=0p ps=0u
+M1195 xcla0_tb0 a_0 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1196 xcla1_p1 xcla1_g1 a_507_1987# vdd pfet w=4.32u l=0.18u
++  ad=1.944p pd=9.54u as=0p ps=0u
+M1197 gnd xcla1_gb1 a_822_2165# Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1198 s6 xcla1_c2 xcla1_xs2_p1 vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=0p ps=0u
+M1199 xcla0_p0 xcla0_tb0 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0.972p pd=6.12u as=0p ps=0u
+M1200 xcla1_c2 xcla1_tb1 xcla1_xc2p_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1201 xcla0_c1 xcla0_gb0 vdd vdd pfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1202 xcla0_gb2 b_2 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1203 a_453_1987# bb4 vdd vdd pfet w=8.64u l=0.18u
++  ad=5.4432p pd=18.54u as=0p ps=0u
+M1204 xcla0_pb1 xcla0_gb1 vdd vdd pfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1205 xcla1_gb0 a_4 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.888p pd=19.08u as=0p ps=0u
+M1206 xcla1_gb32 xcla1_g2 xcla1_xg32n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1207 xcla0_g1 ab1 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1208 xcla1_tb2 a_6 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1209 gnd bb5 a_741_1806# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1210 a_624_2340# xcla1_tb3 vdd vdd pfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=0p ps=0u
+M1211 xcla0_t21 xcla0_tb2 a_1533_489# vdd pfet w=6.48u l=0.18u
++  ad=2.916p pd=13.86u as=4.0824p ps=14.22u
+M1212 xcla1_p0 xcla1_tb0 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1213 gnd bb4 a_363_1806# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1214 gnd xcla1_pb1 a_777_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1215 xcla1_gb3 b_7 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1216 c4 xcla0_cb2 a_1173_833# vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=4.0824p ps=14.22u
+M1217 xcla0_l1 s1 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0p ps=0u
+M1218 a_777_1987# bb5 vdd vdd pfet w=8.64u l=0.18u
++  ad=5.4432p pd=18.54u as=0p ps=0u
+M1219 xcla0_cb1 xcla0_t0 xcla0_xc1n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=0p ps=0u
+M1220 xcla1_g0 ab4 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1221 xcla0_xs2_p1 xcla0_pb2 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1222 xcla1_p1 xcla1_g1 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0.972p pd=6.12u as=0p ps=0u
+M1223 xcla1_g0 ab4 a_453_1987# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=0p ps=0u
+M1224 xcla0_xg21n_x xcla0_g2 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1225 xcla0_xc2n_x xcla0_g1 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1226 xcla1_c3 xcla1_tb21 xcla1_xc3p_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1227 gnd xcla0_p2 a_1758_655# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1228 a_1533_489# xcla0_tb1 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1229 xcla0_g21 xcla0_tb2 xcla0_xg21p_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=0p ps=0u
+M1230 a_1758_2153# xcla1_t3 xcla1_tb32 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=1.458p ps=7.38u
+M1231 xcla0_c1 xcla0_tb0 xcla0_xc1p_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=0p ps=0u
+M1232 xcla0_tb32 xcla0_t2 vdd vdd pfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=0p ps=0u
+M1233 xcla1_c1 cib4 a_201_2340# vdd pfet w=6.48u l=0.18u
++  ad=4.374p pd=21.24u as=0p ps=0u
+M1234 xcla0_cb3 xcla0_c1 xcla0_xc3n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1235 xcla1_tb32 xcla1_t2 vdd vdd pfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1236 xcla1_p3 xcla1_g3 a_624_2340# vdd pfet w=4.32u l=0.18u
++  ad=1.944p pd=9.54u as=0p ps=0u
+M1237 xcla0_p2 xcla0_tb2 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0.972p pd=6.12u as=0p ps=0u
+M1238 xcla1_xc3n_x xcla1_g21 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1239 a_1173_833# xcla0_tb32 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1240 xcla1_g1 ab5 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1241 xcla1_xs0_p1 xcla1_pb0 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1242 gnd xcla0_t1 a_957_329# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1243 xcla1_g1 ab5 a_777_1987# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=0p ps=0u
+M1244 xcla0_pb2 xcla0_t2 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1245 a_831_1806# a_5 xcla1_gb1 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1246 xcla1_t21 xcla1_tb2 gnd Gnd nfet w=1.62u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1247 a_1758_655# xcla0_c2 s2 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1248 xcla1_l2 s6 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0p ps=0u
+M1249 a_597_655# xcla0_cb3 s3 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1250 xcla1_g3 bb7 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1251 xcla0_gb3 b_3 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1252 a_1668_1806# ab6 xcla1_t2 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1253 xcla1_cb2 xcla1_g1 gnd Gnd nfet w=1.62u l=0.18u
++  ad=2.187p pd=11.52u as=0p ps=0u
+M1254 xcla0_pb0 xcla0_t0 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1255 gnd xcla0_gb0 a_363_341# Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=1.3608p ps=5.58u
+M1256 xcla1_cb2 xcla1_c1 xcla1_xc2n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=0p ps=0u
+M1257 gnd xcla1_t2 a_1758_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1258 xcla0_gb2 a_2 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1259 xcla1_pb2 xcla1_t2 vdd vdd pfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1260 xcla0_pb1 xcla0_t1 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1261 xcla1_tb21 xcla1_t2 vdd vdd pfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1262 a_12_1806# a_4 xcla1_gb0 Gnd nfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=1.944p ps=9.54u
+M1263 a_1758_1987# bb6 vdd vdd pfet w=8.64u l=0.18u
++  ad=5.4432p pd=18.54u as=0p ps=0u
+M1264 gnd xcla0_gb1 a_1317_341# Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=1.3608p ps=5.58u
+M1265 a_957_329# xcla0_c1 xcla0_cb2 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.187p ps=11.52u
+M1266 xcla1_t2 bb6 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1267 gnd b_5 a_831_1806# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1268 a_363_341# xcla0_t0 xcla0_pb0 Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0.972p ps=5.22u
+M1269 xcla1_l3 s7 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0p ps=0u
+M1270 xcla0_p1 xcla0_g1 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1271 gnd bb6 a_1668_1806# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1272 xcla0_t0 ab0 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1273 xcla0_gb32 xcla0_t3 xcla0_xg32n_x vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=0p ps=0u
+M1274 a_1506_1830# xcla1_t2 xcla1_pb2 Gnd nfet w=2.16u l=0.18u
++  ad=1.3608p pd=5.58u as=0.972p ps=5.22u
+M1275 a_1317_341# xcla0_t1 xcla0_pb1 Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0.972p ps=5.22u
+M1276 xcla0_cb1 c_0 xcla0_xc1n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1277 gnd xcla0_gb3 a_66_667# Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=1.3608p ps=5.58u
+M1278 xcla0_c3 xcla0_gb21 vdd vdd pfet w=3.24u l=0.18u
++  ad=4.374p pd=21.24u as=0p ps=0u
+M1279 xcla1_g2 ab6 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1280 xcla1_g21 xcla1_gb2 vdd vdd pfet w=3.24u l=0.18u
++  ad=4.374p pd=21.24u as=0p ps=0u
+M1281 xcla0_xc2p_x xcla0_gb1 gnd Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1282 s1 xcla0_p1 xcla0_xs1_p1 vdd pfet w=6.48u l=0.18u
++  ad=5.832p pd=27.72u as=11.664p ps=55.44u
+M1283 xcla1_g2 ab6 a_1758_1987# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=0p ps=0u
+M1284 xcla1_t3 bb7 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1285 xcla0_c3 xcla0_cb1 a_741_833# vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=4.0824p ps=14.22u
+M1286 s4 xcla1_p0 xcla1_xs0_p1 vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1287 xcla1_xs2_p1 xcla1_cb2 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1288 xcla0_c1 cb0 xcla0_xc1p_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1289 a_1353_1818# xcla1_c2 s6 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=2.916p ps=14.76u
+M1290 xcla0_tb32 xcla0_t3 vdd vdd pfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1291 gnd xcla1_t3 a_1902_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1292 xcla0_tb3 b_3 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1293 xcla0_p2 xcla0_g2 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1294 xcla0_c3 xcla0_tb21 xcla0_xc3p_x Gnd nfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=4.374p ps=22.14u
+M1295 xcla1_l4 c8 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0p ps=0u
+M1296 gnd b_2 a_2046_317# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=2.7216p ps=9.9u
+M1297 xcla0_gb21 xcla0_g2 gnd Gnd nfet w=1.62u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1298 xcla1_p1 xcla1_tb1 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1299 xcla1_l1 s5 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1300 a_66_667# xcla0_t3 xcla0_pb3 Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0.972p ps=5.22u
+M1301 xcla1_gb2 b_6 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1302 gnd xcla1_gb2 a_1506_1830# Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1303 xcla1_xc3p_x xcla1_gb21 gnd Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1304 a_741_833# xcla0_tb21 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1305 xcla0_tb2 a_2 a_1794_489# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=0p ps=0u
+M1306 gnd xcla0_t21 a_1227_329# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1307 xcla0_xs1_p1 xcla0_pb1 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1308 xcla0_tb1 b_1 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1309 xcla0_xs0_p1 xcla0_pb0 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1310 xcla1_cb3 xcla1_g21 gnd Gnd nfet w=1.62u l=0.18u
++  ad=2.187p pd=11.52u as=0p ps=0u
+M1311 gnd xcla1_p0 a_12_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1312 c4 xcla0_tb32 xcla0_xc4_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1313 gnd b_6 a_1812_1806# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1314 xcla1_cb1 c4 xcla1_xc1n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1315 xcla0_g21 xcla0_gb2 vdd vdd pfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1316 xcla1_cb3 xcla1_c1 xcla1_xc3n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1317 a_2046_317# a_2 xcla0_gb2 Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=1.944p ps=9.54u
+M1318 gnd xcla1_p2 a_1353_1818# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1319 gnd bb0 a_453_317# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=2.7216p ps=9.9u
+M1320 gnd xcla0_t1 a_822_329# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1321 xcla1_c1 xcla1_gb0 vdd vdd pfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1322 a_12_489# xcla0_tb0 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1323 xcla1_tb2 a_6 a_1902_1987# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=0p ps=0u
+M1324 xcla1_t0 bb4 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1325 xcla0_cb2 xcla0_g1 gnd Gnd nfet w=1.62u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1326 xcla0_t21 xcla0_tb2 gnd Gnd nfet w=1.62u l=0.18u
++  ad=1.458p pd=8.28u as=0p ps=0u
+M1327 s0 xcla0_p0 xcla0_xs0_p1 vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1328 gnd bb1 a_1101_317# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1329 a_1227_329# xcla0_c1 xcla0_cb3 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1330 gnd b_3 a_12_643# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1331 a_309_2340# b_7 vdd vdd pfet w=8.64u l=0.18u
++  ad=5.4432p pd=18.54u as=0p ps=0u
+M1332 a_957_2153# xcla1_c1 xcla1_cb2 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=0p ps=0u
+M1333 xcla0_l4 c4 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0p ps=0u
+M1334 xcla0_t3 ab3 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1335 xcla1_cb2 xcla1_t1 xcla1_xc2n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1336 xcla0_gb21 xcla0_t2 xcla0_xg21n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1337 a_1371_2153# xcla1_t2 xcla1_tb21 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=1.458p ps=7.38u
+M1338 xcla1_t21 xcla1_tb2 a_1101_1987# vdd pfet w=6.48u l=0.18u
++  ad=2.916p pd=13.86u as=0p ps=0u
+M1339 xcla1_pb2 xcla1_gb2 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1340 gnd xcla0_gb2 a_1929_667# Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=1.3608p ps=5.58u
+M1341 a_453_317# ab0 xcla0_t0 Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=1.944p ps=9.54u
+M1342 xcla0_gb32 xcla0_g2 xcla0_xg32n_x vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1343 xcla0_c2 xcla0_gb1 vdd vdd pfet w=3.24u l=0.18u
++  ad=4.374p pd=21.24u as=0p ps=0u
+M1344 a_1047_1987# b_5 vdd vdd pfet w=8.64u l=0.18u
++  ad=5.4432p pd=18.54u as=0p ps=0u
+M1345 xcla0_tb3 a_3 a_363_833# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=5.4432p ps=18.54u
+M1346 s1 xcla0_c1 xcla0_xs1_p1 vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1347 xcla0_g0 bb0 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.944p pd=10.44u as=0p ps=0u
+M1348 gnd xcla0_t2 a_1047_655# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1349 xcla0_gb0 b_0 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1350 gnd bb3 a_174_643# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=2.7216p ps=9.9u
+M1351 xcla1_tb3 a_7 a_309_2340# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=0p ps=0u
+M1352 gnd xcla0_t0 a_147_329# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1353 xcla0_c3 xcla0_cb1 xcla0_xc3p_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1354 xcla0_p3 xcla0_tb3 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1355 gnd xcla1_t1 a_957_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1356 xcla1_p3 xcla1_g3 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1357 a_1929_667# xcla0_t2 xcla0_pb2 Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0.972p ps=5.22u
+M1358 xcla1_g2 bb6 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1359 a_957_1987# xcla1_tb2 vdd vdd pfet w=6.48u l=0.18u
++  ad=4.0824p pd=14.22u as=0p ps=0u
+M1360 gnd xcla1_t1 a_1371_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1361 xcla0_tb21 xcla0_t2 vdd vdd pfet w=3.24u l=0.18u
++  ad=2.916p pd=14.76u as=0p ps=0u
+M1362 xcla1_xc1p_x xcla1_gb0 gnd Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1363 a_363_833# b_3 vdd vdd pfet w=8.64u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1364 xcla0_g0 ab0 a_507_489# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=5.4432p ps=18.54u
+M1365 xcla1_tb1 a_5 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1366 xcla1_xs0_p1 cib4 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1367 a_2046_2340# xcla1_tb32 vdd vdd pfet w=6.48u l=0.18u
++  ad=4.0824p pd=14.22u as=0p ps=0u
+M1368 a_1047_655# xcla0_t3 xcla0_tb32 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=1.458p ps=7.38u
+M1369 xcla1_tb0 b_4 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1370 xcla0_c2 xcla0_cb1 a_1614_833# vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=4.0824p ps=14.22u
+M1371 xcla1_tb1 a_5 a_1047_1987# vdd pfet w=8.64u l=0.18u
++  ad=3.888p pd=18.18u as=0p ps=0u
+M1372 xcla0_p3 xcla0_g3 a_453_833# vdd pfet w=4.32u l=0.18u
++  ad=1.944p pd=9.54u as=2.7216p ps=9.9u
+M1373 a_174_643# ab3 xcla0_t3 Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=1.944p ps=9.54u
+M1374 xcla0_xs1_p1 xcla0_cb1 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1375 xcla0_t21 xcla0_tb1 gnd Gnd nfet w=1.62u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1376 xcla0_xs0_p1 cb0 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1377 c8 xcla1_gb32 vdd vdd pfet w=3.24u l=0.18u
++  ad=4.374p pd=21.24u as=0p ps=0u
+M1378 xcla0_p0 xcla0_g0 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1379 a_147_329# c_0 xcla0_cb1 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1380 xcla1_xs3_p1 xcla1_cb3 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1381 xcla1_g21 xcla1_gb1 xcla1_xg21p_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1382 a_1614_1987# xcla1_tb2 vdd vdd pfet w=4.32u l=0.18u
++  ad=2.7216p pd=9.9u as=0p ps=0u
+M1383 xcla1_c3 xcla1_gb21 vdd vdd pfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1384 gnd xcla0_pb0 a_237_329# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1385 xcla0_xc3p_x xcla0_gb21 gnd Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1386 a_507_489# bb0 vdd vdd pfet w=8.64u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1387 xcla1_g21 xcla1_gb1 a_957_1987# vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1388 a_1452_1818# xcla1_cb2 s6 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1389 a_1614_833# xcla0_tb1 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1390 s6 xcla1_p2 xcla1_xs2_p1 vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1391 a_453_833# xcla0_tb3 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1392 a_48_2153# cib4 s4 Gnd nfet w=3.24u l=0.18u
++  ad=2.0412p pd=7.74u as=0p ps=0u
+M1393 xcla1_l0 s4 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0p ps=0u
+M1394 xcla0_pb3 xcla0_gb3 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1395 a_1074_2153# xcla1_c1 xcla1_cb3 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1396 c8 xcla1_cb2 a_2046_2340# vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1397 xcla1_gb0 b_4 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1398 gnd xcla0_t3 a_930_655# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=2.0412p ps=7.74u
+M1399 xcla1_c1 cib4 xcla1_xc1p_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1400 xcla1_tb2 b_6 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1401 gnd xcla0_p1 a_1227_655# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1402 xcla0_xs2_p1 xcla0_cb2 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1403 xcla1_pb1 xcla1_t1 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1404 a_237_329# cb0 s0 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1405 xcla0_l3 s3 vdd vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0p ps=0u
+M1406 gnd b_4 a_12_1806# Gnd nfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1407 a_1209_2153# xcla1_cb3 s7 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1408 xcla0_t1 ab1 vdd vdd pfet w=4.32u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1409 xcla0_g0 ab0 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1410 xcla1_p2 xcla1_g2 a_1614_1987# vdd pfet w=4.32u l=0.18u
++  ad=1.944p pd=9.54u as=0p ps=0u
+M1411 xcla0_tb21 xcla0_t1 vdd vdd pfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1412 xcla0_xc3n_x xcla0_g21 vdd vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1413 a_624_1818# c4 xcla1_cb1 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1414 xcla0_g21 xcla0_gb1 xcla0_xg21p_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1415 s7 xcla1_c3 xcla1_xs3_p1 vdd pfet w=6.48u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1416 a_930_655# xcla0_g2 xcla0_gb32 Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1417 xcla1_g0 bb4 gnd Gnd nfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1418 gnd xcla1_pb0 a_48_2153# Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1419 xcla0_c2 xcla0_cb1 xcla0_xc2p_x Gnd nfet w=3.24u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+.ends
+

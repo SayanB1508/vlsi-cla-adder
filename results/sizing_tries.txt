@@ -1,0 +1,37 @@
+choosing the ONE flip-flop size (all 14 flip-flops the same, so magic can use one cell 14 times)
+
+how this was done: an AUTOMATED sweep, not hand tuning. scripts/size_sweep.sh writes one netlist copy per
+(kf, ko) and runs scripts/clock_check.py (all 512 inputs, all-transitions order, before layout) at each clock
+period; the table below is its output. the choice from the table was made by hand: the smallest flip-flop
+that reaches the best period (720 ps), because it also has the lowest power. the gates were NOT swept here
+(K0=4, K1=3, KP=2, K2=3, K4=3, KS=3 are M20's values).
+re-run:  bash scripts/size_sweep.sh            (all sizes: 50 runs, ~30 min on 8 cores)
+         bash scripts/size_sweep.sh "1 3"      (one size)
+
+kf   ko   680 ps   700 ps   720 ps   760 ps   800 ps   power at 720 ps
+1    1    fail     -        fail     fail     fail     -       (fails even at 850 ps)
+1    2    fail     -        fail     ok       ok       -
+1.5  2    fail     -        fail     ok       ok       -
+2    2    fail     -        fail     ok       ok       -
+1    3    -        fail     ok       ok       -        9.29 mW   <- chosen
+1.5  3    fail     fail     ok       ok       ok       9.62 mW
+2    3    fail     fail     ok       ok       ok       10.10 mW
+1    4    -        fail     ok       ok       -        10.85 mW
+1.5  4    -        fail     ok       ok       -        11.03 mW
+2    4    fail     -        ok       ok       ok       11.42 mW
+
+ko (stage 3 + inverter, drives the level-1 gates) sets the speed; kf (stage 1-2) only adds power,
+and a big kf would load the sum outputs that feed the output flip-flops. so kf = 1, ko = 3.
+
+floorplans tried (same netlist; scripts/layout_hier.py <spice> magic/full <plan> <seed> makes each layout, the
+placement seed changes only the order of the gates in the gate rows), after layout, all-transitions order:
+  plan      ff rows        logic rows   size (um)       passes   fails
+  two       7 / 7          3            211 x 148       -        930 ps
+  three     5 / 4 / 5      2 + 2        152 x 203       880 ps   840 ps
+  three3b   5 / 4 / 5      1 + 2        152 x 173       880 ps   840 ps (seeds 2, 3: 870 / >870)
+  three3a   5 / 4 / 5      2 + 1        152 x 168-172   850 ps   840 ps (seeds 1, 2; seed 3 passes 850)
+  three3c   three3a + a row of 6 gate cells from magic/cells under the output flip-flops (nand2_k3 x2, nor2_k3,
+            aoi21_k3 x2, oai21_k3)       152 x 197      850 ps (seeds 2, 3)   850 fails 2/512 (seed 1)  <- chosen, seed 2
+  three3d   gate-cell row under the middle flip-flop row     850 fails 1-4/512 (seeds 1-3), 870 ps passes
+
+old M20 sizing tries (two flip-flop sizes) are in ~/Desktop/m20/results/sizing_tries.txt

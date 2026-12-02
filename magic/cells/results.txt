@@ -1,0 +1,15 @@
+M20 one-cell: cells (scn6m_deep, lambda = 0.09 um)
+
+cell         transistors  size (um)       drc  lvs    used in full/top4.mag
+dff                   11  29.0 x 22.6       0  match  14 x (xrc xa0 xb0 xa1 xb1 xa2 xb2 xa3 xb3, xqs0-3 xqc4): TSPC D flip-flop, kf=1 ko=3
+nand2_k3               4  15.9 x 21.0       0  match  2 x (xt21n = T21', xt32n = T32')
+nor2_k3                4  15.9 x 21.0       0  match  1 x (xt21p = T21)
+aoi21_k3               6  15.9 x 21.0       0  match  2 x (xg21n = G21', xg32n = G32'), Y = (A + B.C)'
+oai21_k3               6  15.9 x 21.0       0  match  1 x (xg21p = G21), Y = (A.(B + C))'
+aoi22_k3               8  18.6 x 20.2       0  match  - (block layout only; the sums are drawn in the gate rows)
+bit3_block            20  44.7 x 21.0       0  match  - (block layout only: c3', c3, s3 side by side)
+
+nand2_k3, nor2_k3, aoi21_k3 and oai21_k3 have one common height (same rails and n-well), like standard cells,
+so they sit in one row of top4.mag. every used cell has a metal4 pad + port on each pin (A, B, C, Y / D, clk, Q, QB).
+top4.mag refers to these files directly ("use dff xrc ../cells"): change a cell here and top4 changes with it.
+lvs: netgen, layout extracted in magic vs lvs/<cell>_ref.sp, also checks transistor widths

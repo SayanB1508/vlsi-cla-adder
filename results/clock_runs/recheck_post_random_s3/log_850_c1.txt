@@ -1,0 +1,206 @@
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Ps = 0 is less than W.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * exhaustive 512-vector test of top4, t = 850 ps, order = random
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+a0                                           0
+b0                                           0
+a1                                           0
+b1                                           0
+a2                                           0
+b2                                           0
+a3                                           0
+b3                                           0
+c0                                           0
+xdut.xm.tb21                       1.43462e-08
+xdut.xm.t2                             1.79992
+xdut.xm.t1                             1.79991
+xdut.xm.t3                             1.79992
+xdut.xm.xg32n/n_x                       1.7401
+xdut.xm.g3                              1.7994
+xdut.xm.g2                              1.7994
+xdut.xm.gb32                       2.20669e-09
+xdut.xm.tb1                        1.43688e-09
+xdut.xm.t21                                1.8
+xdut.xm.tb2                        1.43689e-09
+xdut.xm.c_0                            1.79977
+xdut.xm.cb0                           0.378881
+xdut.xm.xrc/n_n2                           1.8
+xdut.xm.xrc/n_n1                           1.8
+xdut.xm.b_1                            1.79977
+xdut.xm.bb1                           0.378881
+xdut.xm.xb1/n_n2                           1.8
+xdut.xm.xb1/n_n1                           1.8
+xdut.xm.b_0                            1.79977
+xdut.xm.bb0                           0.378881
+xdut.xm.xb0/n_n2                           1.8
+xdut.xm.xb0/n_n1                           1.8
+xdut.xm.a_0                            1.79977
+xdut.xm.ab0                           0.378881
+xdut.xm.xa0/n_n2                           1.8
+xdut.xm.xa0/n_n1                           1.8
+xdut.xm.b_2                            1.79977
+xdut.xm.bb2                           0.378881
+xdut.xm.xb2/n_n2                           1.8
+xdut.xm.xb2/n_n1                           1.8
+xdut.xm.a_1                            1.79977
+xdut.xm.ab1                           0.378881
+xdut.xm.xa1/n_n2                           1.8
+xdut.xm.xa1/n_n1                           1.8
+qs0                                    1.79977
+xdut.xm.xqs0/qb                        0.37888
+xdut.xm.s0                             1.79943
+xdut.xm.xqs0/n_n2                          1.8
+xdut.xm.xqs0/n_n1                  8.14489e-09
+xdut.xm.b_3                            1.79977
+xdut.xm.bb3                           0.378881
+xdut.xm.xb3/n_n2                           1.8
+xdut.xm.xb3/n_n1                           1.8
+xdut.xm.a_2                            1.79977
+xdut.xm.ab2                           0.378881
+xdut.xm.xa2/n_n2                           1.8
+xdut.xm.xa2/n_n1                           1.8
+qs1                                    1.79977
+xdut.xm.xqs1/qb                        0.37888
+xdut.xm.s1                                 1.8
+xdut.xm.xqs1/n_n2                          1.8
+xdut.xm.xqs1/n_n1                  8.05349e-09
+xdut.xm.a_3                            1.79977
+xdut.xm.ab3                           0.378881
+xdut.xm.xa3/n_n2                           1.8
+xdut.xm.xa3/n_n1                           1.8
+qs2                                    1.79977
+xdut.xm.xqs2/qb                        0.37888
+xdut.xm.s2                                 1.8
+xdut.xm.xqs2/n_n2                          1.8
+xdut.xm.xqs2/n_n1                  8.05349e-09
+qs3                                    1.79977
+xdut.xm.xqs3/qb                        0.37888
+xdut.xm.s3                                 1.8
+xdut.xm.xqs3/n_n2                          1.8
+xdut.xm.xqs3/n_n1                  8.05349e-09
+xdut.xm.tb32                       1.43451e-08
+xdut.xm.xg21n/n_x                       1.7401
+xdut.xm.g1                             1.79942
+xdut.xm.gb21                        2.2067e-09
+xdut.xm.xg21p/n_x                    0.0530983
+xdut.xm.gb2                        1.28462e-08
+xdut.xm.g21                                1.8
+xdut.xm.gb1                        1.24594e-08
+qc4                                    1.79977
+xdut.xm.xqc4/qb                        0.37888
+xdut.xm.c4                                 1.8
+xdut.xm.xqc4/n_n2                          1.8
+xdut.xm.xqc4/n_n1                  8.05348e-09
+xdut.xm.p2                         1.20218e-08
+xdut.xm.xs2_p1                             1.8
+xdut.xm.xc1p_x                        0.305322
+xdut.xm.gb0                        1.29536e-08
+xdut.xm.p0                         1.13692e-08
+xdut.xm.g0                              1.7994
+xdut.xm.p3                         1.13692e-08
+xdut.xm.tb3                        1.36461e-09
+xdut.xm.xc3n_x                          1.7407
+xdut.xm.pb1                                1.8
+xdut.xm.tb0                        1.33073e-09
+xdut.xm.xs1_p1                             1.8
+xdut.xm.cb1                        1.96905e-09
+xdut.xm.cb2                        1.92084e-09
+xdut.xm.c1                                 1.8
+xdut.xm.xc2n_x                         1.73874
+xdut.xm.l2                         6.67253e-09
+xdut.xm.c2                                 1.8
+xdut.xm.xs3_p1                             1.8
+xdut.xm.pb3                                1.8
+xdut.xm.c3                                 1.8
+xdut.xm.pb2                                1.8
+xdut.xm.xc2p_x                       0.0540072
+xdut.xm.xc3p_x                       0.0581767
+xdut.xm.cb3                        2.01711e-09
+xdut.xm.t0                             1.79992
+xdut.xm.pb0                                1.8
+xdut.xm.l3                         6.67253e-09
+xdut.xm.xc1n_x                         1.73942
+xdut.xm.xs0_p1                         1.79968
+xdut.xm.p1                         1.17519e-08
+xdut.xm.l1                         7.11605e-09
+xdut.xm.l4                         6.34862e-09
+xdut.xm.l0                         6.42677e-09
+xdut.xm.gb3                        1.34347e-08
+xdut.xm.xc4_x                        0.0509311
+vc0#branch                                   0
+vb3#branch                                   0
+va3#branch                                   0
+vb2#branch                                   0
+va2#branch                                   0
+vb1#branch                                   0
+va1#branch                                   0
+vb0#branch                                   0
+va0#branch                                   0
+vck#branch                                   0
+vdd#branch                        -1.28319e-05
+
+ Reference value :  2.13120e-10 Reference value :  5.97120e-10 Reference value :  9.08000e-10 Reference value :  1.17200e-09 Reference value :  1.41793e-09 Reference value :  1.68593e-09 Reference value :  1.92600e-09 Reference value :  2.16393e-09 Reference value :  2.49993e-09 Reference value :  2.72800e-09 Reference value :  2.97500e-09 Reference value :  3.20593e-09 Reference value :  3.42590e-09 Reference value :  3.67790e-09 Reference value :  3.89193e-09 Reference value :  4.16393e-09 Reference value :  4.40394e-09 Reference value :  4.66794e-09 Reference value :  4.90593e-09 Reference value :  5.14200e-09 Reference value :  5.41000e-09 Reference value :  5.64793e-09 Reference value :  5.91593e-09 Reference value :  6.15192e-09 Reference value :  6.39522e-09 Reference value :  6.65393e-09 Reference value :  6.89396e-09 Reference value :  7.14996e-09 Reference value :  7.38393e-09 Reference value :  7.65000e-09 Reference value :  7.88799e-09 Reference value :  8.12593e-09 Reference value :  8.39393e-09 Reference value :  8.63000e-09 Reference value :  8.89800e-09 Reference value :  9.13993e-09 Reference value :  9.37991e-09 Reference value :  9.64791e-09 Reference value :  9.89393e-09 Reference value :  1.01659e-08 Reference value :  1.04100e-08 Reference value :  1.06919e-08 Reference value :  1.10159e-08 Reference value :  1.13039e-08 Reference value :  1.16019e-08 Reference value :  1.19191e-08 Reference value :  1.22300e-08 Reference value :  1.25319e-08 Reference value :  1.28280e-08 Reference value :  1.31520e-08 Reference value :  1.34539e-08 Reference value :  1.37540e-08 Reference value :  1.40519e-08 Reference value :  1.43879e-08 Reference value :  1.47160e-08 Reference value :  1.50499e-08 Reference value :  1.53819e-08 Reference value :  1.57310e-08 Reference value :  1.60679e-08 Reference value :  1.64000e-08 Reference value :  1.67339e-08 Reference value :  1.70699e-08 Reference value :  1.74254e-08 Reference value :  1.77639e-08 Reference value :  1.80960e-08 Reference value :  1.84299e-08 Reference value :  1.87700e-08 Reference value :  1.91262e-08 Reference value :  1.94719e-08 Reference value :  1.98079e-08 Reference value :  2.01379e-08 Reference value :  2.04939e-08 Reference value :  2.08466e-08 Reference value :  2.11999e-08 Reference value :  2.15280e-08 Reference value :  2.18419e-08 Reference value :  2.22380e-08 Reference value :  2.26639e-08 Reference value :  2.30840e-08 Reference value :  2.34939e-08 Reference value :  2.39220e-08 Reference value :  2.43950e-08
+No. of Data Rows : 6487
+iavg                =  -4.849451e-03 from=  1.700000e-09 to=  2.295023e-08
+PAVG -0.00484945
+Note: Simulation executed from .control section 

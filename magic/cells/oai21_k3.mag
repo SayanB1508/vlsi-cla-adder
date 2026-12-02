@@ -1,0 +1,175 @@
+magic
+tech scmos
+timestamp 1796191680
+<< nwell >>
+rect -16 117 161 233
+<< ntransistor >>
+rect 10 18 12 54
+rect 37 18 39 54
+rect 64 18 66 54
+<< ptransistor >>
+rect 10 133 12 169
+rect 37 133 39 205
+rect 46 133 48 205
+<< ndiffusion >>
+rect 5 22 10 54
+rect 9 18 10 22
+rect 12 22 17 54
+rect 12 18 13 22
+rect 32 22 37 54
+rect 36 18 37 22
+rect 39 22 44 54
+rect 39 18 40 22
+rect 59 22 64 54
+rect 63 18 64 22
+rect 66 22 71 54
+rect 66 18 67 22
+<< pdiffusion >>
+rect 36 201 37 205
+rect 9 165 10 169
+rect 5 133 10 165
+rect 12 165 13 169
+rect 12 133 17 165
+rect 32 133 37 201
+rect 39 133 46 205
+rect 48 201 49 205
+rect 48 133 53 201
+<< ndcontact >>
+rect 5 18 9 22
+rect 13 18 17 22
+rect 32 18 36 22
+rect 40 18 44 22
+rect 59 18 63 22
+rect 67 18 71 22
+<< pdcontact >>
+rect 32 201 36 205
+rect 5 165 9 169
+rect 13 165 17 169
+rect 49 201 53 205
+<< psubstratepcontact >>
+rect -8 2 -4 6
+rect 108 2 112 6
+<< nsubstratencontact >>
+rect -8 221 -4 225
+rect 108 221 112 225
+<< polysilicon >>
+rect 37 205 39 208
+rect 46 205 48 208
+rect 10 169 12 172
+rect 10 129 12 133
+rect 37 129 39 133
+rect 46 129 48 133
+rect 10 54 12 58
+rect 37 54 39 58
+rect 64 54 66 58
+rect 10 15 12 18
+rect 37 15 39 18
+rect 64 15 66 18
+<< polycontact >>
+rect 9 125 13 129
+rect 36 125 40 129
+rect 45 125 49 129
+rect 9 58 13 62
+rect 36 58 40 62
+rect 63 58 67 62
+<< metal1 >>
+rect -10 225 155 227
+rect -10 221 -8 225
+rect -4 221 108 225
+rect 112 221 155 225
+rect -10 219 155 221
+rect 0 169 4 219
+rect 27 205 31 219
+rect 27 201 32 205
+rect 53 201 58 205
+rect 0 165 5 169
+rect 17 165 22 169
+rect 9 98 13 125
+rect 18 107 22 165
+rect 36 116 40 125
+rect 45 89 49 125
+rect 54 107 58 201
+rect 0 22 4 65
+rect 9 62 13 65
+rect 18 22 22 65
+rect 0 18 5 22
+rect 17 18 22 22
+rect 27 22 31 65
+rect 36 62 40 65
+rect 45 22 49 65
+rect 63 62 67 65
+rect 72 22 76 65
+rect 27 18 32 22
+rect 44 18 49 22
+rect 54 18 59 22
+rect 71 18 76 22
+rect 54 8 58 18
+rect -10 6 155 8
+rect -10 2 -8 6
+rect -4 2 108 6
+rect 112 2 155 6
+rect -10 0 155 2
+<< m2contact >>
+rect 9 93 14 98
+rect 54 102 59 107
+rect 45 84 50 89
+<< metal2 >>
+rect 14 111 36 116
+rect 23 102 45 107
+rect 50 102 54 107
+rect 59 102 72 107
+rect 14 93 27 98
+rect 32 93 63 98
+rect 14 84 45 89
+rect 50 84 54 89
+rect 5 75 27 80
+rect 32 75 72 80
+<< m3contact >>
+rect 45 102 50 107
+rect 63 93 68 98
+rect 9 84 14 89
+rect 0 75 5 80
+rect 27 75 32 80
+rect 72 75 77 80
+<< m123contact >>
+rect 36 111 41 116
+rect 18 102 23 107
+rect 0 65 5 70
+rect 9 65 14 70
+rect 18 65 23 70
+rect 27 65 32 70
+rect 36 65 41 70
+rect 45 65 50 70
+rect 63 65 68 70
+rect 72 65 77 70
+<< metal3 >>
+rect 0 70 4 75
+rect 9 70 13 84
+rect 18 70 22 102
+rect 27 70 31 75
+rect 36 70 40 111
+rect 45 70 49 102
+rect 63 70 67 93
+rect 72 70 76 75
+<< m234contact >>
+rect 9 111 14 116
+rect 27 93 32 98
+rect 72 102 77 107
+rect 54 84 59 89
+<< labels >>
+rlabel m3contact 0 76 3 79 0 n_x
+rlabel m3contact 9 85 12 88 0 B
+rlabel metal2 9 94 12 97 0 A
+rlabel m123contact 18 103 21 106 0 Y
+rlabel m123contact 36 112 39 115 0 C
+rlabel metal1 0 219 4 227 0 vdd
+rlabel metal1 0 0 4 8 0 gnd
+rlabel metal4 27 93 32 98 0 A
+port 1 nsew
+rlabel metal4 54 84 59 89 0 B
+port 2 nsew
+rlabel metal4 9 111 14 116 0 C
+port 3 nsew
+rlabel metal4 72 102 77 107 0 Y
+port 4 nsew
+<< end >>

@@ -1,0 +1,2 @@
+T=850 ps  f=1.18 GHz  FAIL 1/512  Pavg=8.91 mW  e.g. 3+3+1=7 got 15
+T=860 ps  f=1.16 GHz  PASS  Pavg=8.83 mW
